@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOBUZZ, the 2026-2027 season | RoboWarriors 6460</title>
+  <meta name="description" content="How the 2026-2027 FIRST Tech Challenge game BIOBUZZ is played: pollen, nectar, hives that tip, flowers and gardens.">
+  <meta property="og:title" content="BIOBUZZ, the 2026-2027 season | RoboWarriors 6460">
+  <meta property="og:description" content="How the 2026-2027 FIRST Tech Challenge game BIOBUZZ is played: pollen, nectar, hives that tip, flowers and gardens.">
+  <meta property="og:image" content="img/share.jpg">
+  <link rel="icon" href="img/icon.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="home" href="index.html"><img src="img/logo.png" width="522" height="478" alt="RoboWarriors home"><span>RoboWarriors 6460</span></a>
+    <nav aria-label="Pages">
+      <a href="robot.html">Robot</a>
+      <a href="season.html" aria-current="page">Season</a>
+      <a href="about.html">About</a>
+      <a href="sponsors.html">Sponsors</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="first yard" style="--s: 18.3">
+      <div class="screen">
+        <div class="num" aria-hidden="true">BIOBUZZ</div>
+        <canvas id="balls" aria-hidden="true"></canvas>
+        <div class="say">
+          <h1>The 2026-2027 game, with every ball it uses.</h1>
+          <p>40 pollen, 8 red nectar and 8 blue. Give them a push.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="play">
+      <div>
+        <h2>Fill the hive until it tips</h2>
+        <p>Each side has a hive in the middle of the field. It is a seesaw with a basket at both ends. Robots shoot balls into the basket that is up. Once enough land inside, the hive tips, the balls spill out, and the other basket comes up.</p>
+        <p>There are also four flowers on the walls. They start full of pollen for robots to take, and near the end robots can fill them again for points. Pollen left in your own garden counts too.</p>
+        <p>Two robots play for red and two for blue. A robot may hold four balls at a time.</p>
+      </div>
+      <svg viewBox="-46 -10 236 164" role="img" aria-label="The field from above: two hives in the middle, a flower on each wall, gardens and loading zones by the corners">
+        <rect x="-44" y="24" width="42" height="97" fill="none" stroke="#b3201e" stroke-width="1.500"/>
+        <rect x="146" y="24" width="42" height="97" fill="none" stroke="#2456a8" stroke-width="1.500"/>
+        <rect width="144" height="144" fill="#565b5f"/>
+        <path d="M24 0V144M48 0V144M72 0V144M96 0V144M120 0V144M0 24H144M0 48H144M0 72H144M0 96H144M0 120H144" stroke="#6b7074" stroke-width=".6"/>
+        <rect width="144" height="144" fill="none" stroke="#16181a" stroke-width="2"/>
+        <rect x="1" y="25" width="11" height="23" fill="#b3201e" fill-opacity=".45" stroke="#d8453f"/>
+        <rect x="132" y="96" width="11" height="23" fill="#2456a8" fill-opacity=".45" stroke="#5b8ade"/>
+        <path d="M1 142H24" stroke="#d8453f" stroke-width="2"/><path d="M120 2H143" stroke="#5b8ade" stroke-width="2"/>
+        <circle cx="3.0" cy="140.6" r="1.400" fill="#ffd21f"/><circle cx="6.1" cy="140.6" r="1.400" fill="#ffd21f"/><circle cx="9.2" cy="140.6" r="1.400" fill="#ffd21f"/><circle cx="12.3" cy="140.6" r="1.400" fill="#ffd21f"/><circle cx="141.0" cy="3.4" r="1.400" fill="#ffd21f"/><circle cx="137.9" cy="3.4" r="1.400" fill="#ffd21f"/><circle cx="134.8" cy="3.4" r="1.400" fill="#ffd21f"/><circle cx="131.7" cy="3.4" r="1.400" fill="#ffd21f"/>
+        <path d="M47.300 52.500V91.500M96.700 52.500V91.500M47.300 72H96.700" stroke="#d6d8d4" stroke-width="1.600"/>
+        <g stroke-width="1.500" fill="#e9eae6" fill-opacity=".9">
+          <path d="M48.500 65V52L58.500 47L68.500 52V65Z" stroke="#b3201e"/><path d="M48.500 92V79L58.500 74L68.500 79V92Z" stroke="#b3201e"/>
+          <path d="M75.500 52H95.500V65L85.500 70L75.500 65Z" stroke="#2456a8"/><path d="M75.500 79H95.500V92L85.500 97L75.500 92Z" stroke="#2456a8"/>
+        </g>
+        <circle cx="54.5" cy="82.5" r="1.800" fill="#cf2a26"/><circle cx="58.5" cy="82.5" r="1.800" fill="#cf2a26"/><circle cx="62.5" cy="82.5" r="1.800" fill="#cf2a26"/><circle cx="81.5" cy="59.5" r="1.800" fill="#2c62bd"/><circle cx="85.5" cy="59.5" r="1.800" fill="#2c62bd"/><circle cx="89.5" cy="59.5" r="1.800" fill="#2c62bd"/>
+        <g transform="translate(48 4)"><circle r="4.300" fill="#2f7a35"/><circle r="2.300" fill="#ffd21f"/></g><g transform="translate(140 48.5)"><circle r="4.300" fill="#2f7a35"/><circle r="2.300" fill="#ffd21f"/></g><g transform="translate(4 96)"><circle r="4.300" fill="#2f7a35"/><circle r="2.300" fill="#ffd21f"/></g><g transform="translate(96 140)"><circle r="4.300" fill="#2f7a35"/><circle r="2.300" fill="#ffd21f"/></g>
+        <g fill="#fff">
+          <text x="58.500" y="59" text-anchor="middle" fill="#16181a">Hive</text><text x="85.500" y="88" text-anchor="middle" fill="#16181a">Hive</text>
+          <text x="54" y="9">Flower</text><text x="133.500" y="50" text-anchor="end">Flower</text><text x="10.500" y="98">Flower</text><text x="90" y="139" text-anchor="end">Flower</text>
+          <text x="15" y="38.500">Loading zone</text><text x="129" y="109.500" text-anchor="end">Loading zone</text>
+          <text x="27" y="139">Garden</text><text x="117" y="8" text-anchor="end">Garden</text>
+        </g>
+        <text x="-23" y="74" text-anchor="middle" fill="#b3201e">Red drivers</text><text x="167" y="74" text-anchor="middle" fill="#2456a8">Blue drivers</text>
+      </svg>
+    </section>
+
+    <section class="dark clock">
+      <h2>A match is over in 2&nbsp;minutes 38&nbsp;seconds</h2>
+      <p class="big">Nobody drives for the first part. The robot has to do it from code alone.</p>
+      <ol class="bar">
+        <li><b>30 s</b>Robots run by themselves</li>
+        <li><b>8 s</b>Pick up the controllers</li>
+        <li><b>60 s</b>Drivers collect, shoot and tip</li>
+        <li><b>60 s</b>Balls in flowers now count</li>
+      </ol>
+    </section>
+
+    <section class="points">
+      <h2>Tips are worth the most</h2>
+      <table>
+        <caption>Match points</caption>
+        <thead><tr><th scope="col">For</th><th scope="col" class="n">Points</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tipping the hive, each time</th><td class="n">20</td></tr>
+          <tr><th scope="row">Parking in the loading zone, in each period</th><td class="n">5</td></tr>
+          <tr><th scope="row">Nectar at the bottom of a flower</th><td class="n">5</td></tr>
+          <tr><th scope="row">Leaving the start during the first 30 seconds</th><td class="n">3</td></tr>
+          <tr><th scope="row">Each ball in a flower you own</th><td class="n">2</td></tr>
+          <tr><th scope="row">Each ball still in the hive at the end</th><td class="n">2</td></tr>
+          <tr><th scope="row">Each ball in your garden</th><td class="n">1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Ranking points</caption>
+        <thead><tr><th scope="col">For</th><th scope="col" class="n">Points</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Winning</th><td class="n">3</td></tr>
+          <tr><th scope="row">A tie</th><td class="n">1</td></tr>
+          <tr><th scope="row">Four tips</th><td class="n">1</td></tr>
+          <tr><th scope="row">Seven tips</th><td class="n">1</td></tr>
+          <tr><th scope="row">16 points from leaving and parking</th><td class="n">1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ours">
+      <img src="img/steps/refill.webp" width="1080" height="1080" alt="Drawing of our robot taking pollen from a flower" loading="lazy">
+      <div>
+        <h2>So we built a shooter that carries four</h2>
+        <p class="big">One tip is worth as much as twenty balls in the garden. Our robot is built to fill up quickly, from the floor or from a flower, and shoot all four in a row.</p>
+        <a class="btn" href="robot.html">See how it does that</a>
+      </div>
+    </section>
+
+    <section class="tests">
+      <h2>Read the rules yourself</h2>
+      <p class="big">FIRST updates the manual during the season. If this page and the manual disagree, the manual is right.</p>
+      <p><a href="https://ftc-resources.firstinspires.org/ftc/game/cm-html">BIOBUZZ competition manual</a></p>
+      <p><a href="https://www.firstinspires.org/programs/ftc/game-and-season">Game video and season page</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>RoboWarriors</strong>
+      <p>FIRST Tech Challenge team 6460<br>Niskayuna High School, Niskayuna, New York</p>
+      <p><a data-mail hidden>Email the team</a></p>
+    </div>
+    <ul>
+      <li><a href="robot.html">The robot</a></li>
+      <li><a href="season.html">The 2026-2027 game</a></li>
+      <li><a href="about.html">About the team</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://ftc-events.firstinspires.org/2026/team/6460">Our match results</a></li>
+      <li><a href="https://github.com/Niskayuna-RoboWarriors">Our code on GitHub</a></li>
+      <li><a href="https://www.firstinspires.org/programs/ftc/">What FTC is</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/balls.js"></script>
+</body>
+</html>

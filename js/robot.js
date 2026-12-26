@@ -7,14 +7,14 @@
   if (spin) {
     var N = 40, pics = [], at = 0, asked = false;
     var cv = document.createElement('canvas');
-    cv.width = cv.height = 960;
+    cv.width = cv.height = 1200;
     var cx = cv.getContext('2d');
     var put = function () {
       var i = ((Math.round(at) % N) + N) % N, p = pics[i];
       spin.setAttribute('aria-valuenow', i * 9);
       if (p && p.complete && p.naturalWidth) {
-        cx.clearRect(0, 0, 960, 960);
-        cx.drawImage(p, 0, 0, 960, 960);
+        cx.clearRect(0, 0, 1200, 1200);
+        cx.drawImage(p, 0, 0, 1200, 1200);
         if (!cv.parentNode) { spin.innerHTML = ''; spin.appendChild(cv); }
       }
     };
@@ -53,7 +53,7 @@
     var shots = [], want = 0, now = 0, shown = -1, chap = -1, NS = 'http://www.w3.org/2000/svg';
     cv.width = cv.height = size;
     film.classList.add('live');
-    var len = function () { return innerHeight * (small ? .027 : .031) * D.n; };
+    var len = function () { return innerHeight * (small ? .023 : .026) * D.n; };
     var fit = function () { film.style.height = len() + innerHeight + 'px'; };
     var wide = innerWidth;
     fit();
@@ -88,12 +88,8 @@
       });
     });
 
-    /* centre lines of the joints, and what each joint reads right now */
-    var lines = {}, reads = {};
-    Object.keys(D.axes).forEach(function (k) {
-      lines[k] = document.createElementNS(NS, 'path');
-      svg.insertBefore(lines[k], svg.firstChild);
-    });
+    /* what each joint reads right now */
+    var reads = {};
     Object.keys(D.meters).forEach(function (k) {
       var m = D.meters[k], d = document.createElement('div'), j = D.chapters.map(function (c) { return c.id; }).indexOf(k);
       d.className = 'meter';
@@ -138,12 +134,7 @@
         [].forEach.call(reel.children, function (b, i) { b.classList.toggle('on', i === c); });
         chap = c;
       }
-      var W = stage.clientWidth, here = D.chapters[c], q = f - here.f, v = q / here.n;
-      Object.keys(lines).forEach(function (k) {
-        var on = k === here.id && v > .06 && v < .96, a = on && D.axes[k][q];
-        lines[k].style.opacity = on ? 1 : 0;
-        if (on) lines[k].setAttribute('d', 'M' + a[0] * W + ' ' + a[1] * W + 'L' + a[2] * W + ' ' + a[3] * W);
-      });
+      var W = stage.clientWidth, here = D.chapters[c], q = f - here.f;
       Object.keys(reads).forEach(function (k) {
         var r = reads[k], on = k === here.id;
         r.el.classList.toggle('on', on);

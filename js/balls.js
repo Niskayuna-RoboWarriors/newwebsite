@@ -6,38 +6,29 @@
   var art = {}, idle = 0, run = false, seen = true;
   var seed = 6460, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
-  function paint(col, dark, r) {
-    var c = document.createElement('canvas'), n = c.width = c.height = Math.ceil(r * 2 * dpr) + 2, g = c.getContext('2d');
-    g.translate(n / 2, n / 2); g.scale(r * dpr, r * dpr);
-    g.fillStyle = col; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.clip();
-    for (var i = 0; i < 26; i++) {
-      var z = 1 - 2 * (i + .5) / 26, a = i * 3.8832, q = Math.sqrt(1 - z * z), x = q * Math.cos(a), y = q * Math.sin(a);
-      if (z < .05) continue;
-      g.save(); g.translate(x, y); g.rotate(Math.atan2(y, x)); g.scale(Math.max(.15, z), 1);
-      g.fillStyle = dark; g.beginPath(); g.arc(0, 0, .135, 0, 7); g.fill(); g.restore();
-    }
-    return c;
-  }
-  function shade(r) {
-    var c = document.createElement('canvas'), n = c.width = c.height = Math.ceil(r * 2 * dpr) + 2, g = c.getContext('2d');
-    g.translate(n / 2, n / 2); g.scale(r * dpr, r * dpr);
-    var s = g.createRadialGradient(-.35, -.45, .1, 0, 0, 1);
-    s.addColorStop(0, 'rgba(255,255,255,.42)'); s.addColorStop(.35, 'rgba(255,255,255,0)'); s.addColorStop(.75, 'rgba(40,15,0,.1)'); s.addColorStop(1, 'rgba(40,15,0,.42)');
-    g.fillStyle = s; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill();
-    return c;
-  }
+  /* photographs of each ball in 60 positions, 6 degrees apart, with the light staying put */
+  var STEP = Math.PI / 30, up = 0;
+  ['p', 'r', 'b'].forEach(function (k) {
+    var p = new Image();
+    p.onload = function () { art[k] = p; if (++up === 3) { idle = 0; go(); draw(); } };
+    p.src = 'img/balls/' + k + '.webp';
+  });
+  var words = cv.parentNode.querySelector('.say'), wall = null;
   function size() {
     dpr = Math.min(2, devicePixelRatio || 1);
     var w = cv.clientWidth, h = cv.clientHeight;
     if (w === W) return;
     W = w; H = h; cv.width = W * dpr; cv.height = H * dpr;
-    var R = Math.sqrt(W * H * .30 / 56 / Math.PI) * .97; R = Math.min(R, 52);
+    /* the text is solid: balls stack below it and slide around it */
+    var t = cv.getBoundingClientRect(), y = 0, x = 0;
+    [].forEach.call(words.children, function (e) { var g = document.createRange(); g.selectNodeContents(e); var q = g.getBoundingClientRect(); y = Math.max(y, q.bottom - t.top); x = Math.max(x, q.right - t.left); });
+    wall = { x: x + 18, y: y + 16 };
+    var R = Math.sqrt(W * Math.max(120, H - wall.y) * .74 / 56 / Math.PI / 1.18); R = Math.min(R, 62);
     var big = R * 91 / 71;
-    art = { p: paint('#ffd21f', '#a56f00', R), r: paint('#cf2a26', '#5b0c0b', big), b: paint('#2c62bd', '#0f2657', big), ps: shade(R), bs: shade(big) };
     B = [];
     for (var i = 0; i < 56; i++) {
       var k = i % 7 === 3 ? 'r' : i % 7 === 6 ? 'b' : 'p', r = k === 'p' ? R : big;
-      B.push({ k: k, r: r, x: r + rnd() * (W - 2 * r), y: -r - rnd() * H * .7, vx: 0, vy: 0, a: rnd() * 6, w: 0 });
+      B.push({ k: k, r: r, x: W < 700 ? r + rnd() * (W - 2 * r) : Math.max(r, wall.x + r + rnd() * (W - wall.x - 2 * r)), y: W < 700 ? wall.y + r + rnd() * (H - wall.y) * .6 : -r - rnd() * H * 1.1, vx: 0, vy: 0, a: rnd() * 6, w: 0 });
     }
     if (still) for (i = 0; i < 700; i++) step();
     idle = 0; go();
@@ -61,6 +52,10 @@
       }
       for (i = 0; i < B.length; i++) {
         b = B[i];
+        if (b.y - b.r < wall.y && b.x - b.r < wall.x) {
+          var px = wall.x + b.r - b.x, py = wall.y + b.r - b.y;
+          if (px < py) { b.x += px; if (b.vx < 0) b.vx *= -.3; } else { b.y += py; if (b.vy < 0) b.vy *= -.3; }
+        }
         if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -.3; }
         if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) b.vx *= -.3; }
         if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) b.vy *= -.28; b.vx *= .985; }
@@ -71,10 +66,17 @@
   }
   function draw() {
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    if (up < 3) return;
     B.forEach(function (b) {
-      if (b.y < -b.r) return;
-      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.drawImage(art[b.k], -b.r, -b.r, b.r * 2, b.r * 2); cx.restore();
-      cx.drawImage(b.k === 'p' ? art.ps : art.bs, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+      var s = b.r * 1.32, g = cx.createRadialGradient(b.x + b.r * .1, b.y + b.r * .16, b.r * .7, b.x + b.r * .1, b.y + b.r * .16, s);
+      g.addColorStop(0, 'rgba(66,34,0,.5)'); g.addColorStop(1, 'rgba(66,34,0,0)');
+      cx.fillStyle = g; cx.fillRect(b.x - s * 1.2, b.y - s * 1.2, s * 2.5, s * 2.5);
+    });
+    B.forEach(function (b) {
+      var n = Math.round(b.a / STEP), rest = b.a - n * STEP, S = art[b.k].width / 10, r = b.r * 1.015;
+      n = ((n % 60) + 60) % 60;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(rest);
+      cx.drawImage(art[b.k], n % 10 * S, Math.floor(n / 10) * S, S, S, -r, -r, r * 2, r * 2); cx.restore();
     });
   }
   var then = 0;

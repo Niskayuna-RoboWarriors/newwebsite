@@ -9,13 +9,12 @@
   <meta property="og:description" content="Scroll through every part of our 2026-2027 robot: drive, intake, popper, turret, shooter and electronics, then a run on the BIOBUZZ field.">
   <meta property="og:image" content="img/share.jpg">
   <link rel="icon" href="img/icon.png">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
   <header class="top">
-    <a class="home" href="index.html"><img src="img/logo.png" width="522" height="478" alt="RoboWarriors home"><span>RoboWarriors 6460</span></a>
+    <a class="home" href="index.html"><img src="img/logo.svg" width="393" height="184" alt="Team 6460 home"><span>RoboWarriors</span></a>
     <nav aria-label="Pages">
       <a href="robot.html" aria-current="page">Robot</a>
       <a href="season.html">Season</a>
@@ -35,6 +34,10 @@
           <h1>Four balls in, four balls out, without stopping to turn.</h1>
           <p>Drag the robot to turn it. Scroll to take it apart.</p>
         </div>
+        <div class="flip" aria-hidden="true">
+          <div class="num">ROBOT</div>
+          <div class="ink"><div class="say"><p class="h">Four balls in, four balls out, without stopping to turn.</p><p>Drag the robot to turn it. Scroll to take it apart.</p></div></div>
+        </div>
       </div>
     </div>
 
@@ -45,7 +48,7 @@
           <img src="img/steps/fold.webp" width="1080" height="1080" alt="Robot unfolding its front intake" loading="lazy">
           <div>
             <h2>It starts folded</h2>
-            <p>Robots must fit in an 18 inch cube before a match. Ours folds down to 17.9 inches. When the match starts, the ramp swings down, the intake drops over it, and the ramp lifts out of the way.</p>
+            <p>Robots must fit in an 18 inch cube before a match. Ours folds down to 17.9 inches. When the match starts, a latch lets go, the ramp swings down, the intake drops over it, and the ramp lifts out of the way.</p>
           </div>
         </div>
         <div class="step">
@@ -63,32 +66,95 @@
           </div>
         </div>
         <div class="step">
-          <img src="img/steps/floor.webp" width="1080" height="1080" alt="Yellow balls rolling into the front rollers" loading="lazy">
+          <img src="img/steps/odo.webp" width="1080" height="1080" alt="Robot lifted up with its two small measuring wheels lowered" loading="lazy">
           <div>
-            <h2>Picking up from the floor</h2>
-            <p>Three rollers carry soft printed stars. The wide one in front sweeps a ball in, the next two pull it up the slope. The fingers bend, so both ball sizes fit through.</p>
+            <h2>It measures its own path</h2>
+            <p>Two small wheels under the robot touch the floor and nothing else. One counts forward, the other counts sideways, so the robot knows how far it has gone even when the big wheels slip.</p>
           </div>
         </div>
         <div class="step">
-          <img src="img/steps/flower.webp" width="1080" height="1080" alt="Robot with its ramp down at the bottom of a flower" loading="lazy">
+          <img src="img/steps/intake.webp" width="1080" height="1080" alt="Intake pulled apart into rollers, arms, belts and ramp" loading="lazy">
           <div>
-            <h2>Emptying a flower</h2>
-            <p>Flowers are tubes of pollen on the field wall. The ramp drops to meet the opening at the bottom, and the balls roll over it into the intake.</p>
+            <h2>The intake, in pieces</h2>
+            <p>One motor and a long belt drive the top roller. Two short belts on the swing arms pass the turn on to the other two. The stars are printed in soft rubber, so they bend around a ball.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/floor.webp" width="1080" height="1080" alt="Yellow balls rolling into the robot one after another" loading="lazy">
+          <div>
+            <h2>One ball after another</h2>
+            <p>The front roller sweeps a ball in and it runs up the slope into an open pocket. With the shooter lifted off, you can see where it goes.</p>
           </div>
         </div>
         <div class="step">
           <img src="img/steps/chamber.webp" width="1080" height="1080" alt="The four-pocket wheel seen from above with a ball in each pocket" loading="lazy">
           <div>
             <h2>Four balls, four pockets</h2>
-            <p>The rules allow four balls at a time. Each one gets its own pocket, so they cannot jam against each other. A servo turns the wheel a quarter turn to line up the next ball.</p>
+            <p>Four is the most the rules allow. Each time a ball lands, a servo turns the wheel a quarter turn, so the next one finds an empty pocket.</p>
             <p class="range">0 to 270°</p>
           </div>
         </div>
         <div class="step">
-          <img src="img/steps/popper.webp" width="1080" height="1080" alt="The lift pulled out of the robot with a ball on its cup" loading="lazy">
+          <img src="img/steps/open.webp" width="1080" height="1080" alt="Robot opening up with its parts floating around the popper" loading="lazy">
           <div>
-            <h2>The popper</h2>
-            <p>Here it is pulled out of the robot. The motor turns a crank, the crank pulls a lever, and the lever pushes a cup up two steel rods. One full turn is one ball, and the cup always ends up back at the bottom.</p>
+            <h2>What gets a ball up there?</h2>
+            <p>Under the pocket wheel is the part we call the popper. To see it, everything around it has to move away first.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/apart.webp" width="1080" height="1080" alt="The popper floating above the robot and coming apart" loading="lazy">
+          <div>
+            <h2>The popper, taken apart</h2>
+            <p>Out it comes. One motor, a crank, a link, a lever, and a cup on two rods. That is all of it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/pmotor.webp" width="1080" height="1080" alt="Popper motor on its printed bracket" loading="lazy">
+          <div>
+            <h2>The motor</h2>
+            <p>A REV HD Hex motor with a gearbox. It only ever turns one way.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/pcrank.webp" width="1080" height="1080" alt="Crank with the link attached" loading="lazy">
+          <div>
+            <h2>Crank and link</h2>
+            <p>The crank goes round. The link hangs off its edge and turns that circle into a pull and a push.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/plever.webp" width="1080" height="1080" alt="Slotted lever swinging on its pivot" loading="lazy">
+          <div>
+            <h2>The lever</h2>
+            <p>The link moves the lever near its pivot, so the far end travels a lot further than the crank does.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/pcup.webp" width="1080" height="1080" alt="Yellow ball cup sliding on two rods" loading="lazy">
+          <div>
+            <h2>The cup</h2>
+            <p>A roller pin rides in the slot of the lever and carries the cup up and down. The cup holds one ball.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/prods.webp" width="1080" height="1080" alt="Two steel rods under a printed top plate" loading="lazy">
+          <div>
+            <h2>Rods and sensor</h2>
+            <p>Two 8 mm steel rods keep the cup straight. A colour sensor at the top checks whether the ball is pollen or nectar.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/join.webp" width="1080" height="1080" alt="Popper parts coming back together" loading="lazy">
+          <div>
+            <h2>Back together</h2>
+            <p>Everything slides home the same way it came out.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/popper.webp" width="1080" height="1080" alt="The popper lifting a ball on its cup" loading="lazy">
+          <div>
+            <h2>One turn, one ball</h2>
+            <p>The motor turns the crank, the crank pulls the lever, and the lever lifts the cup 143 mm. At the top, the shooter takes the ball. The cup always ends up back at the bottom.</p>
             <p class="range">0 to 143 mm</p>
           </div>
         </div>
@@ -128,14 +194,21 @@
           <img src="img/steps/head.webp" width="1080" height="1080" alt="Flywheel, motor, hood and camera floating apart" loading="lazy">
           <div>
             <h2>What is inside the head</h2>
-            <p>One motor spins the soft 96 mm wheel with nothing in between. The wheel throws the ball along the foam on the hood. The camera is tilted up 35 degrees to look for the hive.</p>
+            <p>A motor, a wheel, a curved hood and a camera. The camera is tilted up 35 degrees to look for the hive.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="img/steps/spin.webp" width="1080" height="1080" alt="Close view of the flywheel spinning" loading="lazy">
+          <div>
+            <h2>The wheel that throws</h2>
+            <p>It is 96 mm across, soft, and driven straight by the motor at up to 6000 rpm. It rolls the ball along the foam on the hood and lets go at the top.</p>
           </div>
         </div>
         <div class="step">
           <img src="img/steps/brain.webp" width="1080" height="1080" alt="Back of the robot with its computers and battery pulled out" loading="lazy">
           <div>
             <h2>What runs it</h2>
-            <p>A REV Control Hub and Expansion Hub sit behind a printed shield, next to the 12 volt battery. Two small wheels under the robot measure how far it has moved. A colour sensor checks which ball is next.</p>
+            <p>A REV Control Hub and Expansion Hub sit behind a printed shield, next to the 12 volt battery.</p>
           </div>
         </div>
         <div class="step">
@@ -213,10 +286,22 @@
       </div>
     </section>
 
-    <section class="look">
-      <figure><img src="img/chamber.webp" width="1600" height="1200" alt="Four yellow balls sitting in the pocket wheel" loading="lazy"><figcaption>The pocket wheel, with the turret taken off.</figcaption></figure>
-      <figure><img src="img/wheel.webp" width="1600" height="1200" alt="A yellow and grey mecanum wheel beside the inner side plate" loading="lazy"><figcaption>104 mm wheels. The long belt runs up to the intake.</figcaption></figure>
-      <figure><img src="img/back.webp" width="1600" height="1200" alt="The back of the robot" loading="lazy"><figcaption>From behind, with the two hood servos in view.</figcaption></figure>
+    <section class="up">
+      <figure style="--s: 21.5">
+        <div class="num" aria-hidden="true">INSIDE</div>
+        <img src="img/robot-inside.webp" width="1920" height="1200" alt="The robot from above without its turret, with four yellow balls in the pocket wheel" loading="lazy">
+        <figcaption><h3>Lift the turret off</h3><p>Four pockets, four balls. The wheel under them turns a quarter at a time and stops over the popper.</p></figcaption>
+      </figure>
+      <figure class="r" style="--s: 22.5">
+        <div class="num" aria-hidden="true">DRIVE</div>
+        <img src="img/robot-drive.webp" width="1920" height="1200" alt="Side of the robot with the outer plate off, showing the wheels, belts and motors" loading="lazy">
+        <figcaption><h3>Take a side off</h3><p>104 mm wheels, one motor each. The long belt at the front is not for driving. It runs up to the intake.</p></figcaption>
+      </figure>
+      <figure style="--s: 27.5">
+        <div class="num" aria-hidden="true">BACK</div>
+        <img src="img/robot-back.webp" width="1920" height="1200" alt="The back of the robot, with the computers behind a printed shield" loading="lazy">
+        <figcaption><h3>Walk around it</h3><p>Both computers and the battery sit at the back, behind a printed shield.</p></figcaption>
+      </figure>
     </section>
 
     <section class="facts">

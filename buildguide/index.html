@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Build guide | RoboWarriors 6460</title>
+  <link rel="icon" href="../img/icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .gate { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 90px var(--side) 60px; background: var(--yellow); }
+    .gate h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); line-height: .92; letter-spacing: -.05em; margin: 0 0 22px; }
+    .gate p { margin: 0 0 28px; max-width: 34em; font-size: 1.15rem; }
+    .gate form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; max-width: 520px; }
+    .gate label { flex: 1 1 100%; font-weight: 700; }
+    .gate input { flex: 1 1 220px; min-width: 0; height: 54px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-size: 1.1rem; }
+    .gate button { height: 54px; padding: 0 28px; border: 0; border-radius: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .gate button:disabled { opacity: .6; cursor: default; }
+    .gate output { flex: 1 1 100%; min-height: 1.6em; font-weight: 600; }
+    .gate :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="../index.html"><img src="../img/logo.svg" width="1008" height="718" alt="Team 6460 home"><span>RoboWarriors</span></a>
+  </header>
+  <main class="gate">
+    <h1>Build guide</h1>
+    <p>This one is for the team. Type the team password to open it.</p>
+    <form>
+      <input type="text" name="username" value="team6460" autocomplete="username" hidden>
+      <label for="word">Password</label>
+      <input id="word" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+      <button>Open</button>
+      <output role="status"></output>
+    </form>
+    <noscript><p>The guide needs JavaScript to open.</p></noscript>
+  </main>
+  <script src="open.js"></script>
+</body>
+</html>

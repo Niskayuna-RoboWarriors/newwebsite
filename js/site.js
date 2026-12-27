@@ -23,3 +23,6 @@ if (EMAIL) document.querySelectorAll('[data-mail]').forEach(function (a) {
   }
   addEventListener('scroll', tint, { passive: true }); addEventListener('resize', tint); tint();
 })();
+
+/* old links that still end in .html show the short address */
+if (/^http/.test(location.protocol) && /\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);

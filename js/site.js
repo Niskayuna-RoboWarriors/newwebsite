@@ -1,11 +1,3 @@
-/* Put the team's address between the quotes and the "Email us" links show up on every page. */
-var EMAIL = '';
-
-if (EMAIL) document.querySelectorAll('[data-mail]').forEach(function (a) {
-  a.href = 'mailto:' + EMAIL;
-  a.hidden = false;
-});
-
 /* the menu bar takes on the colour of the section behind it */
 (function () {
   var bar = document.querySelector('.top'), list = [].slice.call(document.querySelectorAll('main > *, main section, footer')), now = '';
